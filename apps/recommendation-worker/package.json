@@ -1,0 +1,17 @@
+{
+  "name": "@intentview/recommendation-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "build": "wrangler deploy --dry-run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@intentview/core": "workspace:*"
+  },
+  "devDependencies": {
+    "wrangler": "^4.44.0"
+  }
+}

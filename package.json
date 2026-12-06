@@ -1,0 +1,22 @@
+{
+  "name": "intentview",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @intentview/web dev",
+    "dev:mobile": "pnpm --filter @intentview/mobile start",
+    "dev:worker": "pnpm --filter @intentview/recommendation-worker dev",
+    "build": "pnpm --recursive --if-present build",
+    "test": "vitest run",
+    "typecheck": "pnpm --recursive --if-present typecheck"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.9",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  }
+}
