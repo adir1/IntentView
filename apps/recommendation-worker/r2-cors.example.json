@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "allowed": {
+        "origins": ["https://YOUR_SITE_DOMAIN", "http://localhost:5173"],
+        "methods": ["GET", "HEAD"],
+        "headers": ["Content-Type"]
+      },
+      "exposeHeaders": ["Content-Length", "Content-Type", "ETag"],
+      "maxAgeSeconds": 3600
+    }
+  ]
+}

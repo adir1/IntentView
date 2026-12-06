@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.expo/
+.wrangler/
+coverage/
+.env
+.env.*
+!.env.example
+!.env.*.example
+apps/recommendation-worker/.dev.vars
+apps/recommendation-worker/r2-cors.json
