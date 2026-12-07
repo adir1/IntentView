@@ -38,30 +38,46 @@ export default function App() {
   }, []);
 
   return (
-    <main>
-      <header>
-        <h1>IntentView</h1>
-        <p>Intentional YouTube curation.</p>
+    <main className="mx-auto max-w-4xl p-8 text-slate-900">
+      <header className="mb-8">
+        <h1 className="text-3xl font-bold tracking-tight">IntentView</h1>
+        <p className="mt-2 text-slate-600">Intentional YouTube curation.</p>
       </header>
-      {loading && <p role="status">Loading recommendations…</p>}
-      {error && <p role="alert">{error}</p>}
+      {loading && <p className="text-slate-600" role="status">Loading recommendations…</p>}
+      {error && <p className="rounded-lg bg-red-50 p-4 text-red-700" role="alert">{error}</p>}
       {feed && (
         <>
-          <p>Updated {new Date(feed.generatedAt).toLocaleString()}</p>
+          <p className="text-sm text-slate-500">
+            Updated {new Date(feed.generatedAt).toLocaleString()}
+          </p>
           {feed.categories.map((category) => (
-            <section key={category.id} aria-labelledby={`category-${category.id}`}>
-              <h2 id={`category-${category.id}`}>{category.title}</h2>
+            <section
+              key={category.id}
+              className="my-8"
+              aria-labelledby={`category-${category.id}`}
+            >
+              <h2 className="mb-4 text-xl font-semibold" id={`category-${category.id}`}>
+                {category.title}
+              </h2>
               {category.recommendations.length === 0 ? (
-                <p>No recommendations in this category yet.</p>
+                <p className="text-slate-600">No recommendations in this category yet.</p>
               ) : (
-                <ul>
+                <ul className="space-y-4">
                   {category.recommendations.map((video) => (
-                    <li key={video.videoId}>
-                      <a href={video.url} target="_blank" rel="noreferrer">
+                    <li
+                      key={video.videoId}
+                      className="rounded-xl border border-slate-200 p-4"
+                    >
+                      <a
+                        className="font-semibold text-blue-700 hover:text-blue-900"
+                        href={video.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         {video.title}
                       </a>
-                      <p>{video.channelTitle}</p>
-                      <p>{video.description}</p>
+                      <p className="mt-1 text-sm text-slate-600">{video.channelTitle}</p>
+                      <p className="mt-3 text-slate-700">{video.description}</p>
                     </li>
                   ))}
                 </ul>
