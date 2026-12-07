@@ -15,6 +15,10 @@ The repository is a pnpm monorepo. The current screens are intentionally minimal
 
 The website and mobile app fetch the published `recommendations.json` directly from the public R2 URL. Neither client calls a Worker API.
 
+## Styling
+
+Both apps use Tailwind CSS 3.4 utilities. The Vite website compiles them with PostCSS; the Expo app uses NativeWind 4.2, the stable NativeWind release compatible with the Tailwind 3 configuration. This keeps the styling approach and utility names consistent across web and native without introducing a web view into the mobile app. The current utility styles are only scaffolding; integrate the Google Stitch design tokens and screens when those files are available.
+
 ## Local development
 
 Requirements: Node.js 20.19+ and pnpm 9+.
@@ -41,7 +45,7 @@ pnpm build
 
 ## Cloudflare setup
 
-1. Enable YouTube Data API v3 in a Google Cloud project and create an API key restricted to that API. The example configuration uses three editable search categories. YouTube `search.list` currently costs 100 quota units per request, so three categories refreshed hourly use about 7,200 units/day; review your project's quota before adding categories.
+1. Enable YouTube Data API v3 in a Google Cloud project and create an API key restricted to that API. The example configuration uses three editable search categories. Current YouTube Data API quota docs give `search.list` its own default allowance of 100 calls per day, with one quota unit per call; three categories refreshed hourly use 72 of those 100 daily calls (assuming one request per category per run, with no retries or extra pages). Actual quota configuration and other callers can change the available headroom, so consider the quota before increasing categories or refresh frequency.
 2. Create an R2 bucket (the Wrangler config's default name is `intentview-recommendations`) and enable public access through an R2 custom domain or the R2-managed public development URL. Do not put account IDs, keys, or a production domain in this repository.
 3. From `apps/recommendation-worker`, set the secret and deploy:
 
